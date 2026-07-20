@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://retire.nordictug.me/sitemap.xml
