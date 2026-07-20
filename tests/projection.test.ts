@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest';
+import { buildProjection } from '../src/lib/projection';
+import { fixture } from './fixtures';
+describe('buildProjection',()=>{it('covers accumulation and retirement',()=>{const p=buildProjection(fixture);expect(p.points[0]?.age).toBe(40);expect(p.points.filter(x=>x.age===67)).toHaveLength(1);expect(p.points).toHaveLength(57);});it('withdraws on retirement date and raises later withdrawals',()=>{const p=buildProjection(fixture);const a=p.points.find(x=>x.age===67),b=p.points.find(x=>x.age===68);expect(a?.nominalWithdrawal).toBeCloseTo(111064.45027850791,5);expect(b?.nominalWithdrawal).toBeCloseTo((a?.nominalWithdrawal??0)*1.03,5);});it('reports depletion and never displays negative balances',()=>{const p=buildProjection({...fixture,currentSavings:0,currentMonthlyContribution:0});expect(p.depletionAge).toBe(67);expect(p.points.every(x=>x.nominalBalance>=0)).toBe(true);});});
